@@ -1,9 +1,14 @@
 import dotenv from 'dotenv';
 dotenv.config({ path: '../.env' });
 
+const rawCorsOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173';
+
 export const ENV = {
-  PORT: parseInt(process.env.SERVER_PORT || '3001'),
-  CORS_ORIGIN: process.env.CORS_ORIGIN || 'http://localhost:5173',
+  PORT: parseInt(process.env.PORT || process.env.SERVER_PORT || '3001', 10),
+  CORS_ORIGIN: rawCorsOrigin,
+  CORS_ORIGINS: rawCorsOrigin === '*'
+    ? '*' as const
+    : rawCorsOrigin.split(',').map((o) => o.trim()).filter(Boolean),
   MQTT_BROKER_URL: process.env.MQTT_BROKER_URL || 'mqtt://localhost:1883',
   AI_API_KEY: process.env.AI_API_KEY || '',
   AI_MODEL: process.env.AI_MODEL || 'gemini-2.5-flash',

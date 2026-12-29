@@ -7,13 +7,19 @@ import { io, type Socket } from 'socket.io-client';
 import { useResourceStore } from '../store/resourceStore';
 import type { ResourceState } from '../../contracts/v1/resource-state';
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001';
+const isLocalhost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+const BACKEND_URL = (
+  import.meta.env.VITE_BACKEND_URL || (isLocalhost ? 'http://localhost:3001' : '')
+).replace(/\/$/, '');
 
 // ── Singleton socket ──────────────────────────────────────────────────────────
 let _socket: Socket | null = null;
 let _initialized = false;
 
-function getSocket(): Socket {
+function getSocket(): Socket | null {
+  if (!BACKEND_URL) return null;
   if (!_socket) {
     _socket = io(BACKEND_URL, {
       transports: ['websocket', 'polling'],
@@ -26,7 +32,7 @@ function getSocket(): Socket {
 
 // ── Public emit helper (callable outside React) ───────────────────────────────
 export function socketEmit(event: string, data?: unknown): void {
-  getSocket().emit(event, data);
+  getSocket()?.emit(event, data);
 }
 
 // ── React hook — initialise listeners (safe to call multiple times) ───────────
@@ -39,6 +45,11 @@ export function useSocket() {
     _initialized = true;
 
     const socket = getSocket();
+    if (!socket) {
+      setConnectionError('Backend URL not configured (set VITE_BACKEND_URL)');
+      setConnected(false);
+      return;
+    }
 
     socket.on('connect', () => {
       console.log('[Socket.IO] Connected to ReGenX backend');

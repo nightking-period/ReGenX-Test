@@ -20,12 +20,12 @@ const httpServer = createServer(app);
 
 const io = new SocketIOServer(httpServer, {
   cors: {
-    origin: ENV.CORS_ORIGIN,
+    origin: ENV.CORS_ORIGINS,
     methods: ['GET', 'POST'],
   },
 });
 
-app.use(cors({ origin: ENV.CORS_ORIGIN }));
+app.use(cors({ origin: ENV.CORS_ORIGINS }));
 app.use(express.json());
 
 // Routes

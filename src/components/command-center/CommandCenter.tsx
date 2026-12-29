@@ -24,7 +24,8 @@ export const CommandCenter: React.FC = () => {
   const handleEmergencyStop = () => {
     setOperatingMode('EMERGENCY_STOP');
     // Also notify backend via API call
-    fetch('/api/emergency-stop', { method: 'POST' }).catch(() => {});
+    const backendBase = (import.meta.env.VITE_BACKEND_URL || '').replace(/\/$/, '');
+    fetch(`${backendBase}/api/emergency-stop`, { method: 'POST' }).catch(() => {});
   };
 
   const getModeColor = (mode: string) => {
