@@ -3,9 +3,9 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, Loader2, TrendingUp, TrendingDown } from 'lucide-react';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
-import { buyResource, sellResource } from '../src/lib/marketplace';
+import { buyResource, sellResource } from '../lib/marketplace';
 import { toast } from 'sonner';
-import type { MarketplaceListing } from '../src/types/database.types';
+import type { MarketplaceListing } from '../types/database.types';
 
 interface MarketplaceModalProps {
   isOpen: boolean;

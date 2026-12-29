@@ -7,11 +7,11 @@ import { useState, useEffect } from 'react';
 import { MarketplaceModal } from './MarketplaceModal';
 import MarketplaceMap from './MarketplaceMap';
 import { toast } from 'sonner';
-import { getActiveListings } from '../src/lib/marketplace';
-import { db } from '../src/lib/firebaseClient';
-import { getCurrentUser } from '../src/lib/auth';
+import { getActiveListings } from '../lib/marketplace';
+import { db } from '../lib/firebaseClient';
+import { getCurrentUser } from '../lib/auth';
 import { collection, addDoc, getDocs, where, query, getDoc, doc } from 'firebase/firestore';
-import type { MarketplaceListing } from '../src/types/database.types';
+import type { MarketplaceListing } from '../types/database.types';
 
 const RESOURCE_ICONS: Record<string, any> = {
   water: Droplet, electricity: Zap, heat: Flame, waste: Recycle,

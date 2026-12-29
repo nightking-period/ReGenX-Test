@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Droplet, Zap, Flame, Recycle, TrendingUp, TrendingDown, Award, Info } from 'lucide-react';
+import { Droplet, Zap, Flame, Recycle, TrendingUp, TrendingDown, Award } from 'lucide-react';
 import { Card } from './ui/card';
 import { LineChart, Line, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 

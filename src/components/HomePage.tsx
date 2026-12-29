@@ -1,7 +1,9 @@
 import { motion } from 'motion/react';
 import { Button } from './ui/button';
 import { ArrowRight } from 'lucide-react';
-import logoImage from 'figma:asset/0a68532fb3fe4db35b6d3f780da996b6c124df81.png';
+import FloatingShapes from './shared/FloatingShapes';
+import GlowingReGenXLogo from './shared/GlowingReGenXLogo';
+import { NeonAmbientSymbols, NeonResourceBar } from './shared/NeonResourceSymbols';
 
 type HomePageProps = {
   onNavigate: (page: 'home' | 'login' | 'about' | 'join' | 'platform') => void;
@@ -10,137 +12,100 @@ type HomePageProps = {
 export default function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div className="bg-gradient-to-br from-white via-yellow-50 to-amber-50 min-h-screen relative overflow-hidden flex items-center justify-center">
-      {/* Subtle animated background */}
-      <FloatingShapes />
-      <GridPattern />
-      
-      {/* Subtle gradient overlays */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-yellow-200/20 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-200/10 rounded-full blur-3xl" />
+      {/* Subtle ambient background */}
+      <FloatingShapes count={6} intensity={0.45} />
+      <NeonAmbientSymbols />
 
-      <div className="container mx-auto px-4 relative z-10">
+      {/* Soft radial gradient highlights */}
+      <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-yellow-200/25 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/3 w-96 h-96 bg-blue-200/15 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="container mx-auto px-6 relative z-10" style={{ paddingBlock: '3rem' }}>
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
           className="text-center max-w-4xl mx-auto"
         >
-          {/* Logo Icon */}
-          <motion.div
-            className="flex justify-center mb-8"
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-          >
-            <motion.div
-              className="relative inline-block"
-            >
-              {/* Outer Glow Ring */}
-              <motion.div
-                className="absolute inset-0 rounded-3xl bg-gradient-to-r from-yellow-400 via-amber-400 to-blue-400 blur-xl"
-                animate={{
-                  scale: [1, 1.2, 1],
-                  opacity: [0.3, 0.6, 0.3],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-              />
-
-              {/* Logo Image with Subtle Animation */}
-              <motion.div
-                className="relative w-32 h-32 flex items-center justify-center overflow-hidden rounded-3xl"
-                animate={{
-                  y: [0, -8, 0],
-                }}
-                transition={{
-                  duration: 2.5,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-              >
-                <motion.img
-                  src={logoImage}
-                  alt="ReGenX Logo"
-                  className="w-full h-full object-cover"
-                  style={{ transform: 'scale(1.15)' }}
-                  animate={{
-                    rotate: [0, 5, 0, -5, 0],
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
-                />
-              </motion.div>
-            </motion.div>
-          </motion.div>
+          {/* Blue ReGenX Logo — glowing & zooming in and out */}
+          <GlowingReGenXLogo size={124} />
 
           {/* Main Title */}
           <motion.h1
-            className="text-6xl md:text-8xl text-slate-800 mb-6"
-            initial={{ opacity: 0, y: 20 }}
+            className="text-5xl md:text-7xl font-medium tracking-tight"
+            style={{ marginBottom: '1rem' }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
+            transition={{ delay: 0.25 }}
           >
-            <span className="bg-gradient-to-r from-yellow-500 via-amber-500 to-blue-600 bg-clip-text text-transparent">
+            <span
+              className="bg-clip-text text-transparent"
+              style={{
+                backgroundImage: 'linear-gradient(90deg, #f59e0b 0%, #eab308 45%, #64748b 100%)',
+              }}
+            >
               ReGenX
             </span>
           </motion.h1>
 
-          {/* Tagline */}
+          {/* Tagline matching screenshot */}
           <motion.p
-            className="text-2xl md:text-3xl text-slate-700 mb-4"
+            className="text-lg md:text-2xl text-slate-600"
+            style={{ marginBottom: '2.25rem' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
+            transition={{ delay: 0.45 }}
           >
-            Turning Waste into Worth
+            Connecting Communities, Regenerating Resources
           </motion.p>
 
-          <motion.p
-            className="text-lg md:text-xl text-slate-600 mb-12"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-          >
-            AI + IoT + Blockchain for Urban Sustainability
-          </motion.p>
+          {/* Unbordered neon glowing & shimmering Water, Energy, Waste, Heat symbols */}
+          <NeonResourceBar style={{ marginBottom: '3rem' }} />
 
           {/* Navigation Buttons */}
           <motion.div
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-2xl mx-auto"
+            className="flex flex-col sm:flex-row justify-center items-center max-w-2xl mx-auto"
+            style={{ gap: '1.5rem' }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1 }}
+            transition={{ delay: 0.7 }}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1.1, duration: 0.5 }}
+              transition={{ delay: 0.8, duration: 0.45 }}
               className="w-full sm:w-auto"
             >
               <Button
                 onClick={() => onNavigate('platform')}
-                className="w-full sm:w-auto px-8 py-6 text-lg bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 text-white shadow-lg hover:shadow-xl transition-all group"
+                className="w-full sm:w-auto text-base font-medium bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-600 hover:to-amber-600 text-white shadow-lg hover:shadow-xl transition-all group"
+                style={{
+                  height: '52px',
+                  paddingInline: '2rem',
+                  minWidth: '210px',
+                  borderRadius: '14px',
+                }}
               >
                 Explore Platform
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
             </motion.div>
-            
+
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1.2, duration: 0.5 }}
+              transition={{ delay: 0.9, duration: 0.45 }}
               className="w-full sm:w-auto"
             >
               <Button
                 onClick={() => onNavigate('join')}
-                className="w-full sm:w-auto px-8 py-6 text-lg bg-white border-2 border-yellow-500 text-yellow-600 hover:bg-yellow-50 shadow-lg hover:shadow-xl transition-all group"
+                className="w-full sm:w-auto text-base font-medium bg-white border-2 border-yellow-500 text-yellow-600 hover:bg-yellow-50 shadow-lg hover:shadow-xl transition-all group"
+                style={{
+                  height: '52px',
+                  paddingInline: '2rem',
+                  minWidth: '210px',
+                  borderRadius: '14px',
+                }}
               >
                 Join the Grid
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -150,10 +115,11 @@ export default function HomePage({ onNavigate }: HomePageProps) {
 
           {/* Additional Links */}
           <motion.div
-            className="flex gap-6 justify-center items-center mt-12"
+            className="flex justify-center items-center"
+            style={{ marginTop: '2.5rem', gap: '1.5rem' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.3 }}
+            transition={{ delay: 1.0 }}
           >
             <button
               onClick={() => onNavigate('about')}
@@ -171,66 +137,6 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           </motion.div>
         </motion.div>
       </div>
-    </div>
-  );
-}
-
-function FloatingShapes() {
-  const shapes = Array.from({ length: 15 }, (_, i) => ({
-    id: i,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    delay: Math.random() * 5,
-    duration: 15 + Math.random() * 15,
-    size: 20 + Math.random() * 60,
-  }));
-
-  return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden">
-      {shapes.map((shape) => (
-        <motion.div
-          key={shape.id}
-          className="absolute rounded-full bg-gradient-to-br from-yellow-400/10 to-blue-400/10"
-          style={{
-            left: `${shape.x}%`,
-            top: `${shape.y}%`,
-            width: shape.size,
-            height: shape.size,
-          }}
-          animate={{
-            y: [0, -50, 0],
-            x: [0, 25, 0],
-            opacity: [0.3, 0.6, 0.3],
-            scale: [1, 1.2, 1],
-          }}
-          transition={{
-            duration: shape.duration,
-            repeat: Infinity,
-            delay: shape.delay,
-            ease: 'easeInOut',
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
-function GridPattern() {
-  return (
-    <div className="absolute inset-0 opacity-[0.03]">
-      <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="grid-light" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path
-              d="M 40 0 L 0 0 0 40"
-              fill="none"
-              stroke="rgb(51, 65, 85)"
-              strokeWidth="1"
-            />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#grid-light)" />
-      </svg>
     </div>
   );
 }

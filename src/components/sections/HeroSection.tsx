@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Button } from '../ui/button';
 import { ArrowRight } from 'lucide-react';
+import FloatingDataElements from '../shared/FloatingDataElements';
 
 type HeroSectionProps = {
   onNavigate: (page: 'join') => void;
@@ -127,38 +128,5 @@ function NetworkGrid() {
         </defs>
       </svg>
     </div>
-  );
-}
-
-function FloatingDataElements() {
-  const elements = [
-    { icon: '💧', x: '10%', y: '20%', delay: 0 },
-    { icon: '⚡', x: '85%', y: '30%', delay: 1 },
-    { icon: '🔥', x: '15%', y: '70%', delay: 2 },
-    { icon: '♻️', x: '80%', y: '75%', delay: 3 },
-  ];
-
-  return (
-    <>
-      {elements.map((el, i) => (
-        <motion.div
-          key={i}
-          className="absolute text-4xl"
-          style={{ left: el.x, top: el.y }}
-          animate={{
-            y: [0, -20, 0],
-            opacity: [0.3, 0.7, 0.3],
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            delay: el.delay,
-            ease: 'easeInOut',
-          }}
-        >
-          {el.icon}
-        </motion.div>
-      ))}
-    </>
   );
 }

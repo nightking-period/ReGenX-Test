@@ -8,10 +8,14 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { Droplet, Zap, Flame, Recycle, MapPin, X } from 'lucide-react';
 import { Button } from './ui/button';
-import type { MarketplaceListing } from '../src/types/database.types';
+import type { MarketplaceListing } from '../types/database.types';
 
 const MAP_CENTER = { lat: 17.385044, lng: 78.486671 }; // Hyderabad, India
 const MAP_ZOOM = 13;
+
+// MUST be defined outside the component — a stable reference prevents useLoadScript
+// from reloading the Maps API on every render cycle.
+const GOOGLE_MAPS_LIBRARIES: ("places" | "geometry" | "drawing")[] = ['places'];
 
 const MAP_STYLES: google.maps.MapTypeStyle[] = [
     { featureType: 'all', elementType: 'geometry', stylers: [{ color: '#f8f4ed' }] },
@@ -252,7 +256,7 @@ function Row({ label, value, highlight }: { label: string; value: string; highli
 export default function MarketplaceMap({ listings, onBuySell }: MarketplaceMapProps) {
     const { isLoaded, loadError } = useLoadScript({
         googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '',
-        libraries: ['places'],
+        libraries: GOOGLE_MAPS_LIBRARIES,
     });
 
     const mapRef = useRef<google.maps.Map | null>(null);

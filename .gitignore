@@ -1,5 +1,28 @@
+# Dependencies
 node_modules
+
+# Environment variables — never commit real credentials
 .env
+.env.local
+.env.*.local
+
+# Build outputs
 dist
 build
+
+# Build artifacts
+build-log.txt
+*.log
+
+# Editor configs
 .vscode
+.idea
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Type-check cache
+*.tsbuildinfo

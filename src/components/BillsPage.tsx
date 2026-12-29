@@ -6,13 +6,13 @@ import { Badge } from './ui/badge';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { useState, useEffect } from 'react';
 import { PaymentModal } from './PaymentModal';
-import { generateBillReceipt, generateMarketplaceReceipt } from '../src/lib/receipts';
-import { getUserMarketplacePayments } from '../src/lib/marketplace';
+import { generateBillReceipt, generateMarketplaceReceipt } from '../lib/receipts';
+import { getUserMarketplacePayments } from '../lib/marketplace';
 import { toast } from 'sonner';
-import { db } from '../src/lib/firebaseClient';
-import { getCurrentUser } from '../src/lib/auth';
+import { db } from '../lib/firebaseClient';
+import { getCurrentUser } from '../lib/auth';
 import { collection, query, where, getDocs, addDoc } from 'firebase/firestore';
-import type { Bill as DBBill } from '../src/types/database.types';
+import type { Bill as DBBill } from '../types/database.types';
 
 // ─── Resource helpers ────────────────────────────────────────────────────────
 const RESOURCE_ICONS: Record<string, any> = {

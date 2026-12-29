@@ -1,136 +1,88 @@
 import { motion } from 'motion/react';
-import logoImage from 'figma:asset/0a68532fb3fe4db35b6d3f780da996b6c124df81.png';
+import FloatingShapes from './shared/FloatingShapes';
+import GlowingReGenXLogo from './shared/GlowingReGenXLogo';
+import { NeonAmbientSymbols, NeonResourceBar } from './shared/NeonResourceSymbols';
 
 export default function LoadingScreen() {
   return (
-    <div className="bg-gradient-to-br from-white via-yellow-50 to-amber-50 min-h-screen flex items-center justify-center">
-      <div className="text-center">
-        {/* Logo Container with Pulsing Animation */}
+    <div className="bg-gradient-to-br from-white via-yellow-50 to-amber-50 fixed inset-0 w-screen h-screen overflow-hidden flex items-center justify-center z-[100]">
+      {/* Subtle ambient background */}
+      <FloatingShapes count={6} intensity={0.45} />
+      <NeonAmbientSymbols />
+
+      {/* Soft radial gradient highlights */}
+      <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-yellow-200/25 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/3 w-96 h-96 bg-blue-200/15 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="container mx-auto px-4 relative z-10">
         <motion.div
-          className="inline-block mb-8 relative"
-          initial={{ scale: 0.5, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.5 }}
-        >
-          {/* Outer Glow Ring */}
-          <motion.div
-            className="absolute inset-0 rounded-3xl bg-gradient-to-r from-yellow-400 via-amber-400 to-blue-400 blur-xl"
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.3, 0.6, 0.3],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          />
-
-          {/* Logo Image with Subtle Rotation */}
-          <motion.div
-            className="relative w-32 h-32 flex items-center justify-center overflow-hidden rounded-3xl"
-            animate={{
-              y: [0, -8, 0],
-            }}
-            transition={{
-              duration: 2.5,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          >
-            <motion.img
-              src={logoImage}
-              alt="ReGenX Logo"
-              className="w-full h-full object-cover"
-              style={{ transform: 'scale(1.15)' }}
-              animate={{
-                rotate: [0, 5, 0, -5, 0],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-            />
-          </motion.div>
-        </motion.div>
-
-        {/* Brand Name */}
-        <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-4xl md:text-6xl bg-gradient-to-r from-yellow-500 via-amber-500 to-blue-600 bg-clip-text text-transparent mb-4"
+          transition={{ duration: 0.7 }}
+          className="text-center max-w-3xl mx-auto"
         >
-          ReGenX
-        </motion.h1>
+          {/* Blue ReGenX Logo — glowing & zooming in and out */}
+          <GlowingReGenXLogo size={124} />
 
-        {/* Tagline */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="text-slate-600 text-lg mb-2"
-        >
-          Connecting Communities, Regenerating Resources
-        </motion.p>
-
-        {/* Loading Text */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="text-slate-500"
-        >
-          Initializing the Grid...
-        </motion.p>
-
-        {/* Animated Dots */}
-        <motion.div
-          className="mt-8 flex justify-center gap-2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-        >
-          {[0, 1, 2].map((i) => (
-            <motion.div
-              key={i}
-              className="w-3 h-3 rounded-full bg-gradient-to-r from-yellow-500 to-amber-500"
-              animate={{
-                scale: [1, 1.5, 1],
-                opacity: [0.5, 1, 0.5],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                delay: i * 0.2,
-              }}
-            />
-          ))}
-        </motion.div>
-
-        {/* Resource Icons Animation */}
-        <motion.div
-          className="mt-12 flex justify-center gap-6 text-xs text-slate-400"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-        >
-          {['💧 Water', '⚡ Energy', '♻️ Waste', '🌡️ Heat'].map((resource, i) => (
-            <motion.span
-              key={resource}
-              animate={{
-                opacity: [0.3, 1, 0.3],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                delay: i * 0.3,
+          {/* Main Title */}
+          <motion.h1
+            className="text-5xl md:text-6xl font-medium tracking-tight mb-4"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+          >
+            <span
+              className="bg-clip-text text-transparent"
+              style={{
+                backgroundImage: 'linear-gradient(90deg, #f59e0b 0%, #eab308 45%, #64748b 100%)',
               }}
             >
-              {resource}
-            </motion.span>
-          ))}
+              ReGenX
+            </span>
+          </motion.h1>
+
+          {/* Tagline matching screenshot */}
+          <motion.p
+            className="text-base md:text-lg text-slate-600 mb-2"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.35, duration: 0.6 }}
+          >
+            Connecting Communities, Regenerating Resources
+          </motion.p>
+
+          {/* Initialization status */}
+          <motion.p
+            className="text-sm text-slate-500 mb-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0.6, 1, 0.6] }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            Initializing the Grid...
+          </motion.p>
+
+          {/* Three pulsing amber dots */}
+          <motion.div
+            className="flex justify-center gap-2.5 mb-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.45 }}
+          >
+            {[0, 1, 2].map((i) => (
+              <motion.div
+                key={i}
+                className="w-3 h-3 rounded-full bg-gradient-to-r from-yellow-400 to-amber-500"
+                style={{
+                  boxShadow: '0 0 10px rgba(245, 158, 11, 0.6)',
+                }}
+                animate={{ scale: [0.9, 1.35, 0.9], opacity: [0.45, 1, 0.45] }}
+                transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.2, ease: 'easeInOut' }}
+              />
+            ))}
+          </motion.div>
+
+          {/* Neon glowing & shimmering Water, Energy, Waste, Heat symbols */}
+          <NeonResourceBar />
         </motion.div>
       </div>
     </div>

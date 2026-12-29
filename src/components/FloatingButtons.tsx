@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MessageCircle, Activity, Globe, X } from 'lucide-react';
+import { MessageCircle, Activity, Globe, X, Send } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
+import { toast } from 'sonner';
 import {
   Select,
   SelectContent,
@@ -22,12 +23,13 @@ export default function FloatingButtons({ onNavigate }: FloatingButtonsProps) {
   return (
     <>
       {/* Floating Buttons */}
-      <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
+      <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-40">
         <motion.button
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setActiveModal('chat')}
-          className="w-14 h-14 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg"
+          aria-label="Open AI Support Chat"
+          className="w-14 h-14 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg hover:shadow-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
         >
           <MessageCircle className="w-6 h-6 text-white" />
         </motion.button>
@@ -36,7 +38,8 @@ export default function FloatingButtons({ onNavigate }: FloatingButtonsProps) {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setActiveModal('stats')}
-          className="w-14 h-14 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg"
+          aria-label="View Live Grid Statistics"
+          className="w-14 h-14 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg hover:shadow-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
         >
           <Activity className="w-6 h-6 text-white" />
         </motion.button>
@@ -45,7 +48,8 @@ export default function FloatingButtons({ onNavigate }: FloatingButtonsProps) {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setActiveModal('join')}
-          className="w-14 h-14 rounded-full bg-gradient-to-r from-violet-500 to-purple-600 flex items-center justify-center shadow-lg"
+          aria-label="Quick Join ReGenX Network"
+          className="w-14 h-14 rounded-full bg-gradient-to-r from-violet-500 to-purple-600 flex items-center justify-center shadow-lg hover:shadow-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
         >
           <Globe className="w-6 h-6 text-white" />
         </motion.button>
@@ -66,10 +70,11 @@ export default function FloatingButtons({ onNavigate }: FloatingButtonsProps) {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 shadow-2xl"
+              className="relative w-full max-w-md bg-white/95 backdrop-blur-xl border border-slate-200 rounded-2xl p-6 shadow-2xl"
             >
               <button
                 onClick={() => setActiveModal(null)}
+                aria-label="Close modal"
                 className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors"
               >
                 <X className="w-5 h-5" />
@@ -87,42 +92,92 @@ export default function FloatingButtons({ onNavigate }: FloatingButtonsProps) {
 }
 
 function ChatModal() {
+  const [message, setMessage] = useState('');
+  const [messages, setMessages] = useState<Array<{ sender: 'ai' | 'user'; text: string }>>([
+    { sender: 'ai', text: 'Hello! I am ReGenX AI Support. How can I help you optimize your resources today?' },
+  ]);
+
+  const handleSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!message.trim()) return;
+
+    const userText = message;
+    setMessages(prev => [...prev, { sender: 'user', text: userText }]);
+    setMessage('');
+
+    setTimeout(() => {
+      setMessages(prev => [
+        ...prev,
+        { sender: 'ai', text: `Thanks for your question! ReGenX helps you trade water, electricity, heat, and waste in Hyderabad. Visit the Platform page or register to get started!` },
+      ]);
+    }, 800);
+  };
+
   return (
     <div>
-      <h3 className="text-2xl text-slate-800 mb-4">AI Support</h3>
-      <p className="text-slate-600 mb-4">
-        How can we help you today?
+      <h3 className="text-xl font-bold text-slate-800 mb-2">AI Resource Assistant</h3>
+      <p className="text-xs text-slate-600 mb-4">
+        Ask anything about resource trading, ReGenCredits, or grid connectivity.
       </p>
-      <div className="space-y-3 mb-4">
-        <Input placeholder="Type your message..." className="bg-slate-50 border-slate-300 text-slate-800" />
+
+      <div className="h-48 overflow-y-auto space-y-3 mb-4 p-3 bg-slate-50 border border-slate-200 rounded-xl">
+        {messages.map((msg, i) => (
+          <div
+            key={i}
+            className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+          >
+            <div
+              className={`max-w-[85%] text-xs p-3 rounded-xl ${
+                msg.sender === 'user'
+                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-br-none'
+                  : 'bg-white border border-slate-200 text-slate-700 rounded-bl-none shadow-sm'
+              }`}
+            >
+              {msg.text}
+            </div>
+          </div>
+        ))}
       </div>
-      <Button className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700">
-        Send Message
-      </Button>
+
+      <form onSubmit={handleSend} className="flex gap-2">
+        <Input
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          placeholder="Ask a question..."
+          className="bg-slate-50 border-slate-300 text-xs text-slate-800 flex-1"
+        />
+        <Button
+          type="submit"
+          size="sm"
+          className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white"
+        >
+          <Send className="w-3.5 h-3.5" />
+        </Button>
+      </form>
     </div>
   );
 }
 
 function StatsModal() {
   const stats = [
-    { label: 'Energy Saved Today', value: '245 kWh', color: 'from-amber-500 to-orange-500' },
-    { label: 'Water Recycled', value: '1,240 L', color: 'from-blue-500 to-cyan-500' },
-    { label: 'CO₂ Offset', value: '89 kg', color: 'from-emerald-500 to-teal-500' },
-    { label: 'Community Rank', value: '#12', color: 'from-violet-500 to-purple-500' },
+    { label: 'Energy Saved Today', value: '2,845 kWh', color: 'from-amber-500 to-orange-500' },
+    { label: 'Water Recycled', value: '15,240 L', color: 'from-blue-500 to-cyan-500' },
+    { label: 'CO₂ Offset', value: '1,240 kg', color: 'from-emerald-500 to-teal-500' },
+    { label: 'Active Connected Nodes', value: '156 Buildings', color: 'from-violet-500 to-purple-500' },
   ];
 
   return (
     <div>
-      <h3 className="text-2xl text-slate-800 mb-4">Live Statistics</h3>
-      <p className="text-slate-600 mb-6">
-        Real-time resource metrics
+      <h3 className="text-xl font-bold text-slate-800 mb-1">Live Hyderabad Grid Metrics</h3>
+      <p className="text-xs text-slate-600 mb-4">
+        Real-time telemetry aggregated across connected nodes
       </p>
-      <div className="space-y-4">
+      <div className="space-y-3">
         {stats.map((stat, index) => (
-          <div key={index} className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+          <div key={index} className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-slate-600">{stat.label}</span>
-              <span className={`text-xl bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}>
+              <span className="text-xs text-slate-600 font-medium">{stat.label}</span>
+              <span className={`text-lg font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}>
                 {stat.value}
               </span>
             </div>
@@ -140,26 +195,30 @@ function JoinModal({
   onNavigate: (page: 'join') => void;
   setActiveModal: (modal: null) => void;
 }) {
+  const [quickEmail, setQuickEmail] = useState('');
+
   return (
     <div>
-      <h3 className="text-2xl text-slate-800 mb-4">Quick Join</h3>
-      <p className="text-slate-600 mb-6">
-        Enter your details to get started
+      <h3 className="text-xl font-bold text-slate-800 mb-1">Quick Registration</h3>
+      <p className="text-xs text-slate-600 mb-4">
+        Enter your email to begin connecting your building to ReGenX
       </p>
       <form className="space-y-4">
         <div>
-          <Label htmlFor="quick-email" className="text-slate-700">Email Address</Label>
+          <Label htmlFor="quick-email" className="text-xs text-slate-700 font-medium">Email Address</Label>
           <Input
             id="quick-email"
             type="email"
+            value={quickEmail}
+            onChange={(e) => setQuickEmail(e.target.value)}
             placeholder="you@example.com"
-            className="mt-1.5 bg-slate-50 border-slate-300 text-slate-800"
+            className="mt-1 bg-slate-50 border-slate-300 text-xs text-slate-800"
           />
         </div>
         <div>
-          <Label htmlFor="resource-type" className="text-slate-700">Resource Type</Label>
-          <Select>
-            <SelectTrigger className="mt-1.5 bg-slate-50 border-slate-300 text-slate-800">
+          <Label htmlFor="resource-type" className="text-xs text-slate-700 font-medium">Primary Resource</Label>
+          <Select defaultValue="water">
+            <SelectTrigger className="mt-1 bg-slate-50 border-slate-300 text-xs text-slate-800">
               <SelectValue placeholder="Select resource" />
             </SelectTrigger>
             <SelectContent>
@@ -175,10 +234,11 @@ function JoinModal({
           onClick={() => {
             setActiveModal(null);
             onNavigate('join');
+            toast.info('Complete the form to finish joining ReGenX');
           }}
-          className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
+          className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-xs py-5"
         >
-          Continue to Full Form
+          Continue Registration
         </Button>
       </form>
     </div>
